@@ -3,228 +3,240 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <title>Sitios web para negocios — lanzamiento y mejoras | LanzarWeb</title>
-  <meta name="description" content="Creamos y mejoramos sitios que generan contactos: rápido, claro y enfocado a la conversión. Landing pages y optimización de proyectos existentes." />
-  <link rel="canonical" href="https://lanzarweb.es" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <title>Desarrollo web y automatización para tu negocio | LanzarWeb</title>
+  <meta name="description" content="Creamos páginas web, aplicaciones y soluciones digitales que te ayudan a gestionar mejor tu negocio y ahorrar tiempo." />
+  <link rel="canonical" href="https://lanzarweb.es/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lanzarweb.es" />
-  <meta property="og:title" content="Sitios web para negocios — lanzamiento y mejoras | LanzarWeb" />
-  <meta property="og:description" content="Creamos y optimizamos sitios que convierten: lanzamiento rápido, mensaje claro y diseño limpio." />
+  <meta property="og:url" content="https://lanzarweb.es/" />
+  <meta property="og:title" content="Desarrollo web y automatización para tu negocio | LanzarWeb" />
+  <meta property="og:description" content="Páginas web, automatización e IA a medida para negocios locales en España." />
   <meta property="og:site_name" content="LanzarWeb" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Sitios web para negocios — lanzamiento y mejoras | LanzarWeb" />
-  <meta name="twitter:description" content="Lanzamos y mejoramos sitios orientados a la conversión. Landing, formularios y analítica." />
-  
-  <!-- Google tag (gtag.js) -->
+  <meta property="og:image" content="https://lanzarweb.es/1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/styles.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R9V5RW0MKH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-R9V5RW0MKH');
   </script>
-  
-  <style>
-    :root{
-      --bg:#0b1020;
-      --panel:rgba(13,18,33,.62);
-      --text:#e6edf3;
-      --muted:#aab6c3;
-      --accent:#9bb5ff;
-      --border:rgba(255,255,255,.08);
-      --header:rgba(10,14,24,.78);
-      --cta:#a1ff9b;
-    }
-    *,*::before,*::after{ box-sizing:border-box }
-    html, body { height:100%; }
-    body {
-      margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      color:var(--text); background:var(--bg); scroll-behavior:smooth; overflow-x:hidden;
-    }
-    a { color:var(--accent); text-decoration:none; }
-    canvas { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; }
-
-    header {
-      position:fixed; top:0; left:0; right:0; z-index:10;
-      background:var(--header); backdrop-filter:blur(10px);
-      border-bottom:1px solid var(--border);
-    }
-    .wrap { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:20px; }
-    .brand { font-weight:700; letter-spacing:.3px; color:#fff; }
-    nav { margin-left:auto; display:flex; gap:14px; flex-wrap:wrap; }
-    nav a { padding:8px 12px; border-radius:10px; border:1px solid transparent; color:var(--text); }
-    nav a:hover { border-color:var(--border); background:rgba(255,255,255,.03); color:var(--accent); }
-
-    section {
-      position:relative; z-index:1; min-height:100vh; display:grid; place-items:center;
-      padding:120px 20px 70px; scroll-margin-top:90px;
-    }
-    .card {
-      width:min(980px,100%); background:var(--panel); border:1px solid var(--border);
-      border-radius:18px; padding:clamp(22px,4vw,36px); box-shadow:0 10px 30px rgba(0,0,0,.25);
-    }
-    h1 { margin:0 0 10px; font-size:clamp(30px,5vw,46px); }
-    h2 { margin:0 0 8px; font-size:clamp(22px,4vw,30px); }
-    p { margin:10px 0 0; color:var(--muted); }
-
-    .hero { text-align:center; }
-    .cta-row { margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-    .btn {
-      display:inline-block; padding:12px 16px; border-radius:12px; border:1px solid var(--border);
-      background:rgba(255,255,255,.05); color:#fff; font-weight:600;
-    }
-    .btn:hover { background:rgba(255,255,255,.08); }
-    .btn-primary {
-      background:linear-gradient(180deg, var(--cta), #7cff74);
-      color:#0b0f14; border-color:transparent;
-    }
-    .btn-primary:hover { filter:brightness(0.95); }
-
-    .grid { margin-top:16px; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
-    .tile { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:14px; padding:14px; }
-    .muted { color:var(--muted); }
-
-    .mock {
-      aspect-ratio: 16/10; border-radius:10px; border:1px solid var(--border); overflow:hidden;
-      display:grid; place-items:center; background:rgba(255,255,255,.03); margin-bottom:8px;
-    }
-    .badges { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
-    .badge { font-size:12px; padding:6px 8px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,.03); color:var(--muted); }
-
-    .list { margin-top:10px; display:grid; gap:10px; }
-    .row { display:flex; gap:10px; align-items:flex-start; }
-    .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:8px; flex:0 0 8px; }
-
-    .hint {
-      position:fixed; left:12px; bottom:12px; z-index:2; color:var(--muted);
-      font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; opacity:.85;
-      background:rgba(255,255,255,.04); padding:6px 10px; border-radius:10px; border:1px solid var(--border);
-      user-select:none;
-    }
-    .fab {
-      position:fixed; right:16px; bottom:16px; z-index:20;
-      width:56px; height:56px; border-radius:50%;
-      display:grid; place-items:center;
-      background:#25D366; color:#0b0f14;
-      border:1px solid var(--border);
-      box-shadow:0 8px 20px rgba(0,0,0,.35);
-    }
-    .fab:hover { filter:brightness(0.95); }
-    .fab svg { width:26px; height:26px; }
-    /* Logos strip */
-    .logos {
-      width:100%; max-width:100vw;
-      margin:18px auto 0;
-      padding:14px;
-      background:rgba(255,255,255,.08);
-      border:1px solid var(--border);
-      border-radius:14px;
-      overflow:hidden;
-      box-sizing:border-box;
-    }
-    .logos-track {
-      display:flex; gap:16px; align-items:center; flex-wrap:nowrap;
-      overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
-      scroll-snap-type:x mandatory;
-      -webkit-overflow-scrolling:touch;
-      padding-bottom:4px;
-    }
-    .logos-track::-webkit-scrollbar { height:6px }
-    .logos-track::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); border-radius:10px }
-    .logos-track.auto { scroll-snap-type:none }
-    .logo-item { flex:0 0 auto; scroll-snap-align:start; opacity:.95; padding:8px 12px; background:rgba(255,255,255,.10); border:1px solid var(--border); border-radius:10px; filter:grayscale(100%) brightness(1.6) contrast(1.2); transition:filter .2s, opacity .2s }
-    .logo-item:hover { filter:none; opacity:1 }
-    .logo-item img { height:28px; max-width:160px; width:auto; display:block; object-fit:contain }
-    @media (min-width:720px){
-      .logos-track { overflow-x:auto; justify-content:flex-start }
-      .logo-item { scroll-snap-align:unset }
-      .logo-item img { height:34px }
-    }
-    @media (max-width:520px){
-      .logos { padding:10px; max-width:100vw; margin-left:0; margin-right:0 }
-      .logos-track{ gap:12px; padding-inline:6px; width:100% }
-      .logo-item{ padding:6px 8px }
-      .logo-item img { height:18px; max-width:90px; width:auto }
-    }
-    @media (max-width:520px){ nav{margin-left:0} .wrap{flex-wrap:wrap} }
-    @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-  </style>
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
   <canvas id="c" aria-hidden="true"></canvas>
 
   <header>
-    <div class="wrap">
-      <div class="brand">LanzarWeb</div>
-      <nav>
-        <a href="#home">Inicio</a>
-        <a href="#projects">Nos confían</a>
-        <a href="#contacts">Contacto</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.png" alt="" />
+        LanzarWeb
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
+      <nav id="site-nav">
+        <a href="/" aria-current="page">Inicio</a>
+        <a href="/servicios/desarrollo-web.html">Desarrollo web</a>
+        <a href="/servicios/automatizacion.html">Automatización</a>
+        <a href="/servicios/ia.html">IA</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-wa header-wa" data-wa="Hola, quiero información sobre desarrollo web y automatización para mi negocio.">WhatsApp</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section id="home">
-    <div class="card hero">
-      <h1>Sitios web que generan contactos</h1>
-      <p>Lanzamos y mejoramos webs para negocios: rápido, claro y orientado a la conversión.</p>
-      <div class="badges" style="justify-content:center">
-        <span class="badge">desde una semana</span>
-        <span class="badge">Mobile‑first</span>
-        <span class="badge">SEO‑ready</span>
-        <span class="badge">Analítica</span>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#contacts">Lanza tu web hoy</a>
-        <a class="btn" href="#projects">Ver ejemplos</a>
-      </div>
-    </div>
-  </section>
-
-  
-
-  
-
-  <!-- EXAMPLES / LOGOS ONLY -->
-  <section id="projects">
-    <div class="card">
-      <h2>Confían en nosotros</h2>
-      <div class="logos" aria-label="Logotipos de clientes">
-        <div class="logos-track">
-          <a class="logo-item" href="#" aria-label="Logo 1"><img src="logos/logo1.png" alt="Cliente 1" loading="lazy"></a>
-          <a class="logo-item" href="#" aria-label="Logo 2"><img src="logos/logo2.png" alt="Cliente 2" loading="lazy"></a>
-          <a class="logo-item" href="#" aria-label="Logo 3"><img src="logos/logo3.png" alt="Cliente 3" loading="lazy"></a>
-          <a class="logo-item" href="#" aria-label="Logo 4"><img src="logos/logo4.png" alt="Cliente 4" loading="lazy"></a>
-          <a class="logo-item" href="#" aria-label="Logo 5"><img src="logos/logo5.png" alt="Cliente 5" loading="lazy"></a>
-          <a class="logo-item" href="#" aria-label="Logo 6"><img src="logos/logo6.png" alt="Cliente 6" loading="lazy"></a>
-          <a class="logo-item" href="#" aria-label="Logo 7"><img src="logos/logo7.png" alt="Cliente 7" loading="lazy"></a>
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <span class="kicker">Estudio digital en España</span>
+          <h1>Desarrollo web y automatización para tu negocio</h1>
+          <p class="lead">Creamos páginas web, aplicaciones y soluciones digitales que te ayudan a gestionar mejor tu negocio y ahorrar tiempo.</p>
+          <div class="cta-row">
+            <a class="btn btn-wa" data-wa="Hola, quiero información sobre desarrollo web y automatización para mi negocio.">Hablar por WhatsApp</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  
+    <section class="section" id="servicios">
+      <div class="wrap">
+        <span class="kicker">Servicios</span>
+        <h2>Tres formas de impulsar tu negocio</h2>
+        <p>Desarrollo, automatización e inteligencia artificial, explicados para el día a día de un negocio local.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Desarrollo web y aplicaciones</h3>
+            <p>Páginas, tiendas online y aplicaciones para que te encuentren, reserven o compren con facilidad.</p>
+            <ul>
+              <li>Páginas web</li>
+              <li>Tiendas online</li>
+              <li>Aplicaciones web y móviles</li>
+            </ul>
+            <a class="more" href="/servicios/desarrollo-web.html">Ver desarrollo web</a>
+          </article>
+          <article class="card">
+            <h3>Automatización de tu negocio</h3>
+            <p>Digitalizamos procesos para ahorrar tiempo, reducir tareas manuales y gestionar mejor el día a día.</p>
+            <ul>
+              <li>Reservas y citas online</li>
+              <li>CRM y gestión de clientes</li>
+              <li>Recordatorios y notificaciones</li>
+            </ul>
+            <a class="more" href="/servicios/automatizacion.html">Ver automatización</a>
+          </article>
+          <article class="card">
+            <h3>Soluciones de IA a medida</h3>
+            <p>Creamos asistentes inteligentes y automatizaciones con IA adaptadas a las necesidades de tu negocio.</p>
+            <ul>
+              <li>Asistentes y chatbots</li>
+              <li>Atención por WhatsApp</li>
+              <li>Búsqueda y documentos con IA</li>
+            </ul>
+            <a class="more" href="/servicios/ia.html">Ver soluciones de IA</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  <!-- CONTACTS -->
-  <section id="contacts">
-    <div class="card">
-      <h2>Contacto</h2>
-      <p class="muted">Landings y webs que convierten. Entregamos desde una semana, con copy claro, analítica y SEO técnico básico incluidos.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://wa.me/34685391213">Escribir por WhatsApp</a>
-        <a class="btn" href="#home">Arriba</a>
+    <section class="section" id="sectores">
+      <div class="wrap">
+        <span class="kicker">Sectores</span>
+        <h2>Soluciones para tu sector</h2>
+        <p>Cuéntanos tu tipo de negocio y te proponemos un camino concreto. El primer paso es un mensaje por WhatsApp.</p>
+        <div class="grid-4">
+          <a class="sector" data-wa="Hola, tengo un restaurante o bar y quiero digitalizar reservas, pedidos o atención al cliente.">
+            <article class="tile">
+              <h3>Restaurantes y bares</h3>
+              <p>Reservas online, recordatorios, pedidos digitales y atención por WhatsApp.</p>
+            </article>
+          </a>
+          <a class="sector" data-wa="Hola, tengo una barbería o salón y quiero automatizar citas, recordatorios y clientes.">
+            <article class="tile">
+              <h3>Barberías y salones</h3>
+              <p>Citas online, recordatorios automáticos y una ficha clara de cada cliente.</p>
+            </article>
+          </a>
+          <a class="sector" data-wa="Hola, tengo un comercio y quiero mejorar mi web, pedidos o gestión de clientes.">
+            <article class="tile">
+              <h3>Comercios y tiendas</h3>
+              <p>Catálogo, pedidos, avisos a clientes y una web que ayude a vender.</p>
+            </article>
+          </a>
+          <a class="sector" data-wa="Hola, quiero ver cómo digitalizar y automatizar mi negocio.">
+            <article class="tile">
+              <h3>Otros negocios</h3>
+              <p>Clínicas, talleres, academias y cualquier negocio que quiera ahorrar tiempo.</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="caso">
+      <div class="wrap">
+        <span class="kicker">Caso</span>
+        <h2>TusPlan.es</h2>
+        <p>Plataforma de agenda cultural para descubrir conciertos, teatro, exposiciones y planes en toda España.</p>
+        <article class="case" style="margin-top:24px">
+          <div>
+            <h3>Una agenda que se actualiza sola</h3>
+            <p>TusPlan.es reúne eventos publicados por salas, teatros, museos y centros culturales. El usuario filtra por ciudad, fecha o tipo de plan y llega a la ficha del evento con el enlace a la fuente oficial.</p>
+            <p>El proyecto combina desarrollo web, recogida automática de eventos y búsqueda más natural con inteligencia artificial.</p>
+            <div class="cta-row start">
+              <a class="btn btn-primary" href="https://tusplan.es" target="_blank" rel="noopener">Ver TusPlan.es</a>
+              <a class="btn" data-wa="Hola, he visto el caso de TusPlan.es y quiero un proyecto similar para mi negocio.">Quiero un proyecto así</a>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>700+</strong><span>ciudades</span></div>
+            <div class="stat"><strong>3.000+</strong><span>espacios y locales</span></div>
+            <div class="stat"><strong>20.000+</strong><span>eventos en la base</span></div>
+            <div class="stat"><strong>2.000+</strong><span>eventos nuevos al día</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="extras">
+      <div class="wrap">
+        <span class="kicker">Acompañamiento</span>
+        <h2>También te ayudamos a mantener y crecer</h2>
+        <div class="grid-3">
+          <article class="tile">
+            <h3>Hosting y soporte</h3>
+            <p>Dejamos la web publicada, estable y con alguien a quien escribir si algo falla.</p>
+          </article>
+          <article class="tile">
+            <h3>SEO</h3>
+            <p>Estructura clara, textos útiles y base técnica para que te encuentren en Google.</p>
+          </article>
+          <article class="tile">
+            <h3>Publicidad digital</h3>
+            <p>Campañas sencillas para atraer visitas cuando ya tienes una web o una oferta clara.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proceso">
+      <div class="wrap">
+        <span class="kicker">Proceso</span>
+        <h2>Cómo trabajamos</h2>
+        <div class="grid-4">
+          <article class="step"><h3>1. Hablamos</h3><p>Nos cuentas tu negocio y qué te quita tiempo ahora mismo.</p></article>
+          <article class="step"><h3>2. Proponemos</h3><p>Te planteamos una solución concreta, sin paquetes inflados.</p></article>
+          <article class="step"><h3>3. Lanzamos</h3><p>Publicamos la web, la automatización o la herramienta de IA.</p></article>
+          <article class="step"><h3>4. Acompañamos</h3><p>Ajustamos, mantenemos y seguimos mejorando lo que ya funciona.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clientes">
+      <div class="wrap panel">
+        <h2>Confían en nosotros</h2>
+        <div class="logos" aria-label="Logotipos de clientes">
+          <div class="logos-track">
+            <span class="logo-item"><img src="/logos/logo1.png" alt="Cliente 1" loading="lazy"></span>
+            <span class="logo-item"><img src="/logos/logo2.png" alt="Cliente 2" loading="lazy"></span>
+            <span class="logo-item"><img src="/logos/logo3.png" alt="Cliente 3" loading="lazy"></span>
+            <span class="logo-item"><img src="/logos/logo4.png" alt="Cliente 4" loading="lazy"></span>
+            <span class="logo-item"><img src="/logos/logo5.png" alt="Cliente 5" loading="lazy"></span>
+            <span class="logo-item"><img src="/logos/logo6.png" alt="Cliente 6" loading="lazy"></span>
+            <span class="logo-item"><img src="/logos/logo7.png" alt="Cliente 7" loading="lazy"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="wrap panel">
+        <h2>Hablemos de tu negocio</h2>
+        <p>Escríbenos por WhatsApp. Te respondemos con una propuesta clara para tu web, tu automatización o tu solución de IA.</p>
+        <div class="cta-row start">
+          <a class="btn btn-wa" data-wa="Hola, quiero información sobre desarrollo web y automatización para mi negocio.">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>LanzarWeb · Desarrollo web y automatización</span>
+      <div class="footer-links">
+        <a href="/servicios/desarrollo-web.html">Desarrollo web</a>
+        <a href="/servicios/automatizacion.html">Automatización</a>
+        <a href="/servicios/ia.html">IA</a>
+        <a href="https://tusplan.es" target="_blank" rel="noopener">TusPlan.es</a>
       </div>
     </div>
-  </section>
-  <a class="fab" href="https://wa.me/34685391213" aria-label="WhatsApp" rel="noopener" target="_blank">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.46 0 .16 5.3.16 11.86c0 2.09.55 4.12 1.6 5.92L0 24l6.39-1.67a11.8 11.8 0 0 0 5.67 1.45h.01c6.6 0 11.9-5.3 11.9-11.86 0-3.17-1.24-6.14-3.45-8.44ZM12.07 21.2h-.01a9.83 9.83 0 0 1-5-1.36l-.36-.21-3.79 1 1.01-3.68-.24-.38a9.8 9.8 0 0 1-1.56-5.3c0-5.41 4.42-9.81 9.85-9.81 2.63 0 5.1 1.02 6.96 2.87a9.76 9.76 0 0 1 2.89 6.94c0 5.41-4.42 9.8-9.75 9.8Zm5.47-7.34c-.3-.16-1.77-.87-2.05-.97-.27-.1-.48-.16-.68.16-.2.33-.78.97-.95 1.17-.17.2-.35.22-.65.06-.3-.16-1.26-.45-2.4-1.43-.88-.75-1.47-1.68-1.64-1.96-.17-.28-.02-.43.13-.6.14-.14.3-.37.45-.56.15-.18.2-.32.3-.54.1-.22.05-.41-.02-.57-.07-.16-.68-1.64-.93-2.25-.24-.58-.49-.5-.68-.51l-.58-.01c-.2 0-.52.07-.79.36-.27.3-1.03 1-1.03 2.45s1.06 2.84 1.2 3.03c.15.2 2.08 3.17 5.04 4.33.7.3 1.25.48 1.68.61.7.22 1.35.19 1.86.11.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
-    </svg>
-  </a>
+  </footer>
 
-  <script src="script.js"></script>
+  <a class="fab" data-wa="Hola, quiero información sobre desarrollo web y automatización para mi negocio." aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.46 0 .16 5.3.16 11.86c0 2.09.55 4.12 1.6 5.92L0 24l6.39-1.67a11.8 11.8 0 0 0 5.67 1.45h.01c6.6 0 11.9-5.3 11.9-11.86 0-3.17-1.24-6.14-3.45-8.44ZM12.07 21.2h-.01a9.83 9.83 0 0 1-5-1.36l-.36-.21-3.79 1 1.01-3.68-.24-.38a9.8 9.8 0 0 1-1.56-5.3c0-5.41 4.42-9.81 9.85-9.81 2.63 0 5.1 1.02 6.96 2.87a9.76 9.76 0 0 1 2.89 6.94c0 5.41-4.42 9.8-9.75 9.8Zm5.47-7.34c-.3-.16-1.77-.87-2.05-.97-.27-.1-.48-.16-.68.16-.2.33-.78.97-.95 1.17-.17.2-.35.22-.65.06-.3-.16-1.26-.45-2.4-1.43-.88-.75-1.47-1.68-1.64-1.96-.17-.28-.02-.43.13-.6.14-.14.3-.37.45-.56.15-.18.2-.32.3-.54.1-.22.05-.41-.02-.57-.07-.16-.68-1.64-.93-2.25-.24-.58-.49-.5-.68-.51l-.58-.01c-.2 0-.52.07-.79.36-.27.3-1.03 1-1.03 2.45s1.06 2.84 1.2 3.03c.15.2 2.08 3.17 5.04 4.33.7.3 1.25.48 1.68.61.7.22 1.35.19 1.86.11.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    WhatsApp
+  </a>
+  <script src="/js/main.js"></script>
 </body>
 </html>
