@@ -1,4 +1,6 @@
 const WA_NUMBER = "34685391213";
+const GA_ID = "G-R9V5RW0MKH";
+const CONSENT_KEY = "lw-consent";
 
 function waUrl(text) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -6,10 +8,56 @@ function waUrl(text) {
 
 document.querySelectorAll("[data-wa]").forEach((el) => {
   const text = el.getAttribute("data-wa") || "Hola, quiero información sobre LanzarWeb.";
-  el.setAttribute("href", waUrl(text));
+  if (!el.getAttribute("href")) el.setAttribute("href", waUrl(text));
   el.setAttribute("rel", "noopener");
   el.setAttribute("target", "_blank");
 });
+
+function loadAnalytics() {
+  if (window.__lwGaLoaded) return;
+  window.__lwGaLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(script);
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID, { anonymize_ip: true });
+}
+
+function setConsent(value) {
+  localStorage.setItem(CONSENT_KEY, value);
+  document.querySelector(".cookie-banner")?.remove();
+  if (value === "accepted") loadAnalytics();
+}
+
+function initConsent() {
+  const current = localStorage.getItem(CONSENT_KEY);
+  if (current === "accepted") {
+    loadAnalytics();
+    return;
+  }
+  if (current === "rejected") return;
+
+  const banner = document.createElement("div");
+  banner.className = "cookie-banner";
+  banner.setAttribute("role", "dialog");
+  banner.setAttribute("aria-label", "Consentimiento de cookies");
+  banner.innerHTML = `
+    <p>Usamos cookies de analítica de Google Analytics solo si las aceptas. Puedes cambiar de opinión cuando quieras. Más información en la <a href="/cookies.html">política de cookies</a>.</p>
+    <div class="cta-row start">
+      <button class="btn btn-primary" type="button" data-consent="accepted">Aceptar</button>
+      <button class="btn" type="button" data-consent="rejected">Rechazar</button>
+    </div>
+  `;
+  banner.querySelectorAll("[data-consent]").forEach((btn) => {
+    btn.addEventListener("click", () => setConsent(btn.getAttribute("data-consent")));
+  });
+  document.body.appendChild(banner);
+}
+
+initConsent();
 
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector("#site-nav");
@@ -143,41 +191,46 @@ if (toggle && nav) {
   else requestAnimationFrame(step);
 })();
 
-(function enableLogoAutoScroll() {
+(function enableLogoMarquee() {
   const track = document.querySelector(".logos-track");
   if (!track) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  let rafId = null;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    track.classList.add("static");
+    return;
+  }
+
+  const originals = [...track.children];
+  originals.forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+  });
+
+  let offset = 0;
   let paused = false;
+  let last = performance.now();
+  const speed = 36;
 
-  function start() {
-    if (rafId) return;
-    track.classList.add("auto");
-    const speed = 0.4;
-    const loop = () => {
-      if (!paused) {
-        const max = Math.max(1, track.scrollWidth - track.clientWidth);
-        if (max > 1) track.scrollLeft = (track.scrollLeft + speed) % max;
-        else track.scrollLeft = 0;
-      }
-      rafId = requestAnimationFrame(loop);
-    };
-    rafId = requestAnimationFrame(loop);
+  function halfWidth() {
+    return track.scrollWidth / 2;
   }
 
-  function stop() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
+  function tick(now) {
+    const dt = Math.min(32, now - last);
+    last = now;
+    if (!paused) {
+      offset += (speed * dt) / 1000;
+      const half = halfWidth();
+      if (half > 0 && offset >= half) offset -= half;
+      track.style.transform = `translate3d(${-offset}px,0,0)`;
     }
+    requestAnimationFrame(tick);
   }
 
-  const ro = new ResizeObserver(() => { stop(); start(); });
-  ro.observe(track);
   track.addEventListener("mouseenter", () => { paused = true; });
   track.addEventListener("mouseleave", () => { paused = false; });
   track.addEventListener("touchstart", () => { paused = true; }, { passive: true });
   track.addEventListener("touchend", () => { paused = false; }, { passive: true });
-  start();
+  requestAnimationFrame(tick);
 })();

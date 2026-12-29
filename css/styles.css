@@ -92,8 +92,8 @@ header {
 .nav-toggle {
   display: none;
   margin-left: auto;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, .04);
@@ -306,11 +306,16 @@ p { color: var(--muted); }
   display: flex;
   gap: 16px;
   align-items: center;
+  width: max-content;
+  overflow: visible;
+  will-change: transform;
+}
+.logos-track.static {
+  width: auto;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
 }
-.logos-track.auto { scroll-snap-type: none; }
 .logo-item {
   flex: 0 0 auto;
   padding: 8px 12px;
@@ -326,7 +331,7 @@ footer {
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--border);
-  padding: 28px 0 96px;
+  padding: 28px 0 112px;
   color: var(--muted);
 }
 .footer-inner {
@@ -335,7 +340,40 @@ footer {
   gap: 16px;
   flex-wrap: wrap;
 }
-.footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.footer-links { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.legal h2 { margin-top: 28px; }
+.legal p, .legal li { color: var(--muted); }
+.legal ul { padding-left: 18px; }
+.note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--muted);
+}
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 80px;
+  z-index: 40;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+  background: rgba(10, 14, 24, .96);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.cookie-banner p { margin: 0; }
+.cookie-banner .cta-row { justify-content: flex-start; margin-top: 12px; }
+.cookie-banner .btn { min-height: 44px; }
 
 .fab {
   position: fixed;
@@ -397,6 +435,8 @@ footer {
   }
   nav.open { display: flex; }
   .header-wa { display: none; }
+  nav a, .btn, .card .more { min-height: 44px; }
+  .cookie-banner { bottom: 84px; }
   .grid-3,
   .grid-4,
   .grid-2,
